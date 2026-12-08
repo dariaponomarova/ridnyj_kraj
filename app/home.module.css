@@ -1,0 +1,189 @@
+/* ===== Перший екран ===== */
+.hero { position: relative; overflow: hidden; }
+.heroInner { padding-top: 40px; padding-bottom: 120px; }
+.heroText { display: flex; flex-direction: column; gap: 24px; flex-basis: 440px !important; }
+.heroTitle {
+  font-size: 64px;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+.heroHand { display: block; font-size: 96px; line-height: .95; }
+.heroButtons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.heroFacts { margin-top: 12px; }
+
+.heroArt { position: relative; height: 560px; flex-basis: 480px !important; }
+.circleBig, .circleSmall { position: absolute; border-radius: 50%; overflow: hidden; }
+.circleBig img, .circleSmall img { width: 100%; height: 100%; object-fit: cover; }
+.circleBig {
+  right: 0;
+  top: 0;
+  width: 520px;
+  height: 520px;
+  max-width: 100%;
+  box-shadow: 0 30px 60px rgba(28, 38, 38, .18);
+}
+.circleSmall {
+  right: 410px;
+  top: 300px;
+  width: 210px;
+  height: 210px;
+  border: 8px solid var(--bg);
+}
+.badge {
+  position: absolute;
+  right: 24px;
+  bottom: 0;
+  background: var(--white);
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 30px rgba(28, 38, 38, .12);
+}
+.badge strong { display: block; font-size: 14px; }
+.badge span span { display: block; font-size: 13px; color: var(--text-soft); }
+.badgeIcon { width: 40px; height: 40px; border-radius: 50%; background: var(--teal-soft); display: grid; place-items: center; }
+
+/* ===== Найкраще з краю ===== */
+.headRow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.headCol { display: flex; flex-direction: column; gap: 10px; }
+.allLink { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px; }
+.allLink:hover { color: var(--ink); }
+.dark { background: var(--ink); }
+.teal { background: var(--teal); }
+
+.find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 20px;
+}
+.findLabel { flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text); }
+.select { font-weight: 500; padding: 12px 14px; border-radius: 12px; min-height: 46px; }
+.findBtn { min-height: 46px; padding: 0 28px; }
+
+.featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.photoCard {
+  position: relative;
+  height: 380px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--sand);
+  transition: box-shadow .6s var(--ease);
+}
+.photoCard:hover { box-shadow: 0 14px 34px rgba(28, 38, 38, .12); }
+.photoCard > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: transform .8s var(--ease); }
+.photoCard:hover > img { transform: scale(1.04); }
+.photoCardBar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 14px 14px 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.photoCardText { flex: 1; min-width: 0; }
+.photoCardText h3 { font-size: 16px; font-weight: 700; }
+.photoCardText p { margin-top: 2px; font-size: 13px; color: var(--text-soft); }
+
+.mapRow { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; }
+.mapNote { flex: 1 1 360px; display: flex; align-items: center; gap: 18px; background: var(--bg); border-radius: 20px; padding: 20px; }
+.mapNote p { font-size: 15px; line-height: 1.55; color: var(--text); }
+.mapIcon { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 16px; background: var(--teal-soft); display: grid; place-items: center; }
+
+/* ===== Про край ===== */
+.about { gap: 56px; }
+.aboutImg { height: 440px; border-radius: 28px; overflow: hidden; flex-basis: 460px !important; }
+.aboutImg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; }
+.aboutText { display: flex; flex-direction: column; gap: 20px; }
+.selfStart { align-self: flex-start; }
+
+/* ===== Смуга з каньйоном ===== */
+.band { position: relative; min-height: 560px; overflow: hidden; display: flex; align-items: flex-end; }
+.bandImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.bandShade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 24, 30, .78) 0%, rgba(16, 24, 30, .35) 60%, rgba(16, 24, 30, .1) 100%); }
+.bandInner {
+  position: relative;
+  width: 100%;
+  padding-bottom: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  color: var(--white);
+}
+.bandText { display: flex; flex-direction: column; gap: 16px; max-width: 520px; }
+.bandText p { font-size: 17px; line-height: 1.6; color: #E4E8EA; }
+.bandEyebrow { font-size: 14px; font-weight: 600; color: var(--peach); }
+.bandTitle { font-size: 44px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; }
+.glassFacts { display: flex; gap: 12px; margin-bottom: 4px; }
+.glass { padding: 18px 22px; border-radius: 20px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28); backdrop-filter: blur(6px); }
+.glassValue { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
+.glassLabel { font-size: 13px; color: #DCE3E6; }
+
+/* ===== Маршрути ===== */
+.routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.routeCard {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: box-shadow .6s var(--ease);
+}
+.routeCard:hover { box-shadow: 0 14px 34px rgba(28, 38, 38, .12); }
+.routeCard h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; }
+.routeCard p { font-size: 15px; line-height: 1.6; color: var(--text-soft); }
+.routeTags { display: flex; gap: 8px; flex-wrap: wrap; }
+.routeLink { margin-top: auto; }
+
+/* ===== Форма ===== */
+.formWrap { max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.formTitle { font-size: 36px; letter-spacing: -0.03em; font-weight: 800; }
+.formText { font-size: 16px; color: var(--text-soft); }
+.storyForm { width: 100%; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.storyLabel { flex: 1 1 360px; text-align: left; }
+.storyInput { background: var(--bg); min-height: 54px; padding: 16px 20px; }
+.storyBtn { min-height: 54px; padding: 0 32px; }
+.thanks { flex-basis: 100%; font-size: 15px; color: var(--teal); font-weight: 600; }
+
+/* ===== Телефони ===== */
+@media (max-width: 760px) {
+  .heroInner { padding-top: 12px; padding-bottom: 72px; }
+  .heroText { gap: 20px; }
+  .heroTitle { font-size: 40px; }
+  .heroHand { font-size: 62px; }
+  .heroButtons { flex-direction: column; align-items: stretch; }
+  .heroButtons :global(.btn) { width: 100%; }
+  .heroFacts { gap: 24px; margin-top: 0; }
+
+  .heroArt { order: -1; height: 300px; }
+  .circleBig { width: 280px; height: 280px; }
+  .circleSmall { left: 0; right: auto; top: 160px; width: 136px; height: 136px; border-width: 6px; }
+  .badge { display: none; }
+
+  .photoCard { height: 320px; }
+  .mapRow :global(.btn) { width: 100%; }
+  .aboutImg { height: 260px; }
+
+  .band { min-height: 620px; }
+  .bandShade { background: linear-gradient(0deg, rgba(16, 24, 30, .85) 0%, rgba(16, 24, 30, .4) 70%, rgba(16, 24, 30, .1) 100%); }
+  .bandInner { padding-bottom: 40px; }
+  .bandTitle { font-size: 32px; }
+  .bandText p { font-size: 16px; }
+  .glassValue { font-size: 26px; }
+
+  .formTitle { font-size: 28px; }
+  .storyBtn { width: 100%; }
+}

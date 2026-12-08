@@ -1,0 +1,37 @@
+.kitchen { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.kitchenText { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.dishes { flex: 2 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.dish { background: var(--white); border-radius: 22px; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 10px; }
+.dish img { width: 100%; height: 150px; object-fit: cover; border-radius: 16px; }
+.dishText { padding: 0 8px; }
+.dishText h3 { margin-bottom: 4px; font-size: 18px; font-weight: 700; }
+.dishText p { font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+
+.words {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  background: var(--bg);
+  border-radius: 28px;
+  padding: 20px;
+}
+.wordCard { background: var(--white); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.wordCard p { font-size: 15px; line-height: 1.55; color: var(--text); }
+.word { font-size: 34px; line-height: 1; }
+
+.pair { display: flex; flex-wrap: wrap; gap: 24px; }
+.pair h3 { font-size: 20px; font-weight: 800; }
+.names, .sayings { flex: 1 1 420px; min-width: 0; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; }
+.names { background: var(--bg); gap: 18px; }
+.nameRow { display: flex; flex-direction: column; gap: 4px; }
+.nameLabel { font-size: 13px; font-weight: 600; color: var(--text-soft); }
+.nameValue { font-size: 17px; font-weight: 700; }
+.sayings { background: var(--night); color: var(--white); gap: 14px; }
+.saying { font-family: var(--font-hand); font-size: 30px; font-weight: 700; line-height: 1.1; }
+
+@media (max-width: 760px) {
+  .kitchen { gap: 28px; }
+  .kitchenText, .dishes { flex-basis: 100%; }
+  .words { padding: 12px; border-radius: 22px; }
+  .names, .sayings { flex-basis: 100%; padding: 22px; }
+}
