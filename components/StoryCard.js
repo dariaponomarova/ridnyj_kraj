@@ -1,18 +1,17 @@
 import { ArrowIcon } from './Icons';
 
-// Картка в сітці. Уся картка є кнопкою, що відкриває розповідь.
-export default function StoryCard({ item, onOpen, showPlace = true }) {
+export default function StoryCard({ item, onOpen }) {
   return (
-    <button type="button" className="story-card" aria-haspopup="dialog" onClick={() => onOpen(item.n)}>
+    <button type="button" className="story-card" aria-haspopup="dialog" onClick={() => onOpen(item)}>
       <span className="story-card__img">
         <img src={item.img} alt="" loading="lazy" />
       </span>
       <span className="story-card__body">
-        <span className="tag">{item.t}</span>
-        <span className="story-card__title">{item.n}</span>
-        <span className="story-card__desc">{item.d}</span>
+        <span className="tag">{item.type}</span>
+        <span className="story-card__title">{item.name}</span>
+        <span className="story-card__desc">{item.short}</span>
         <span className="story-card__foot">
-          {showPlace && <span className="story-card__place">{item.m}</span>}
+          {item.place && <span className="story-card__place">{item.place}</span>}
           <span className="story-card__more">Читати <ArrowIcon /></span>
         </span>
       </span>

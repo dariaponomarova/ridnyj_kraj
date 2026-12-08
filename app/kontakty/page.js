@@ -7,8 +7,8 @@ export const metadata = { title: 'Контакти' };
 
 export default function KontaktyPage() {
   const contacts = [
-    { icon: <MailIcon color="#2C6E6A" />, label: 'Пошта', value: site.email },
-    { icon: <PhoneIcon color="#2C6E6A" />, label: 'Телефон', value: site.phone },
+    { icon: <MailIcon color="#2C6E6A" />, label: 'Пошта', value: site.email, href: `mailto:${site.email}` },
+    { icon: <PhoneIcon color="#2C6E6A" />, label: 'Телефон', value: site.phone, href: site.phoneLink },
     { icon: <PinIcon color="#2C6E6A" />, label: 'Адреса', value: site.address },
   ];
 
@@ -30,13 +30,13 @@ export default function KontaktyPage() {
                   <span className={styles.contactIcon}>{c.icon}</span>
                   <span>
                     <span className={styles.contactLabel}>{c.label}</span>
-                    <strong>{c.value}</strong>
+                    <strong>{c.href ? <a href={c.href}>{c.value}</a> : c.value}</strong>
                   </span>
                 </div>
               ))}
             </div>
           </div>
-          <ContactForm email={site.email} />
+          <ContactForm />
         </div>
       </section>
 

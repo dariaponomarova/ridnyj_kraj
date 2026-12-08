@@ -1,4 +1,3 @@
-/* ===== Перший екран ===== */
 .hero { position: relative; overflow: hidden; }
 .heroInner { padding-top: 40px; padding-bottom: 120px; }
 .heroText { display: flex; flex-direction: column; gap: 24px; flex-basis: 440px !important; }
@@ -46,7 +45,6 @@
 .badge span span { display: block; font-size: 13px; color: var(--text-soft); }
 .badgeIcon { width: 40px; height: 40px; border-radius: 50%; background: var(--teal-soft); display: grid; place-items: center; }
 
-/* ===== Найкраще з краю ===== */
 .headRow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .headCol { display: flex; flex-direction: column; gap: 10px; }
 .allLink { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px; }
@@ -100,14 +98,12 @@
 .mapNote p { font-size: 15px; line-height: 1.55; color: var(--text); }
 .mapIcon { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 16px; background: var(--teal-soft); display: grid; place-items: center; }
 
-/* ===== Про край ===== */
 .about { gap: 56px; }
 .aboutImg { height: 440px; border-radius: 28px; overflow: hidden; flex-basis: 460px !important; }
 .aboutImg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; }
 .aboutText { display: flex; flex-direction: column; gap: 20px; }
 .selfStart { align-self: flex-start; }
 
-/* ===== Смуга з каньйоном ===== */
 .band { position: relative; min-height: 560px; overflow: hidden; display: flex; align-items: flex-end; }
 .bandImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .bandShade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 24, 30, .78) 0%, rgba(16, 24, 30, .35) 60%, rgba(16, 24, 30, .1) 100%); }
@@ -131,7 +127,6 @@
 .glassValue { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
 .glassLabel { font-size: 13px; color: #DCE3E6; }
 
-/* ===== Маршрути ===== */
 .routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
 .routeCard {
   background: var(--white);
@@ -148,7 +143,6 @@
 .routeTags { display: flex; gap: 8px; flex-wrap: wrap; }
 .routeLink { margin-top: auto; }
 
-/* ===== Форма ===== */
 .formWrap { max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
 .formTitle { font-size: 36px; letter-spacing: -0.03em; font-weight: 800; }
 .formText { font-size: 16px; color: var(--text-soft); }
@@ -157,8 +151,8 @@
 .storyInput { background: var(--bg); min-height: 54px; padding: 16px 20px; }
 .storyBtn { min-height: 54px; padding: 0 32px; }
 .thanks { flex-basis: 100%; font-size: 15px; color: var(--teal); font-weight: 600; }
+.error { flex-basis: 100%; font-size: 15px; color: #B3412A; font-weight: 600; }
 
-/* ===== Телефони ===== */
 @media (max-width: 760px) {
   .heroInner { padding-top: 12px; padding-bottom: 72px; }
   .heroText { gap: 20px; }

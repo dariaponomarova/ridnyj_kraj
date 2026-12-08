@@ -3,7 +3,6 @@
 import { useRouter } from 'next/navigation';
 import styles from '@/app/home.module.css';
 
-// Пошук на головній: переводить на сторінку пам'яток з потрібними фільтрами.
 export default function FindForm() {
   const router = useRouter();
 
@@ -11,10 +10,12 @@ export default function FindForm() {
     e.preventDefault();
     const form = new FormData(e.target);
     const params = new URLSearchParams();
+
     if (form.get('misce') !== 'Усі') params.set('misce', form.get('misce'));
     if (form.get('tema') !== 'Усе') params.set('tema', form.get('tema'));
+
     const query = params.toString();
-    router.push(`/pamyatky/${query ? `?${query}` : ''}`);
+    router.push(query ? `/pamyatky/?${query}` : '/pamyatky/');
   }
 
   return (

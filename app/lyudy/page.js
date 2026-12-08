@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import { heroes, people } from '@/data/people';
 import styles from './page.module.css';
@@ -49,24 +48,6 @@ export default function LyudyPage() {
                 <h3>{h.name}</h3>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--sand reveal">
-        <div className="container">
-          <div className={styles.locals}>
-          <div className="eyebrow">Земляки</div>
-          <h2 className="h2">Люди Грубни</h2>
-          <div className={styles.localCard}>
-            <span className={styles.initials} aria-hidden="true">ВП</span>
-            <span>
-              <strong>В. І. Паненкова</strong>
-              <span>Вчителька історії, з ініціативи якої в Грубнянському ліцеї створено історико-етнографічний музей.</span>
-            </span>
-          </div>
-          <p className="body-text">Знаєте когось, про кого варто розповісти? Напишіть нам.</p>
-          <Link href="/kontakty/" className="btn btn--dark" style={{ alignSelf: 'flex-start' }}>Розповісти історію</Link>
           </div>
         </div>
       </section>

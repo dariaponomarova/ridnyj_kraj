@@ -11,10 +11,12 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  // Закриваємо мобільне меню після переходу на іншу сторінку
   useEffect(() => setOpen(false), [pathname]);
 
-  const isCurrent = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href.replace(/\/$/, '')));
+  function isCurrent(href) {
+    if (href === '/') return pathname === '/';
+    return pathname.startsWith(href.slice(0, -1));
+  }
 
   return (
     <header className="header">
@@ -35,7 +37,7 @@ export default function Header() {
           {open ? <CloseIcon /> : <MenuIcon />}
         </button>
 
-        <div id="main-menu" className={`header__menu${open ? ' is-open' : ''}`}>
+        <div id="main-menu" className={open ? 'header__menu is-open' : 'header__menu'}>
           <nav className="nav" aria-label="Головне меню">
             {nav.map((item) => (
               <Link key={item.href} href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>

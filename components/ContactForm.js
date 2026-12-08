@@ -1,35 +1,23 @@
 'use client';
 
-import { useState } from 'react';
+import { Honeypot, useSendForm } from '@/lib/useSendForm';
 import styles from '@/app/kontakty/page.module.css';
 
-// Форма зворотного зв'язку. Сайт статичний, тому лист збирається
-// і відкривається в поштовій програмі відвідувача.
-export default function ContactForm({ email }) {
-  const [done, setDone] = useState(false);
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    const form = new FormData(e.target);
-    const subject = `Рідний край: ${form.get('topic')}`;
-    const body = `${form.get('message')}\n\n${form.get('name')}, ${form.get('contact')}`;
-    if (email.includes('@')) {
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    }
-    setDone(true);
-    e.target.reset();
-  }
+export default function ContactForm() {
+  const { status, error, handleSubmit } = useSendForm('contact');
+  const sending = status === 'sending';
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <h2 className={styles.formTitle}>Напишіть нам</h2>
+      <Honeypot />
       <label className={styles.label}>
         Ваше ім&apos;я
-        <input name="name" autoComplete="name" required className="field" />
+        <input name="name" autoComplete="name" required maxLength={100} className="field" />
       </label>
       <label className={styles.label}>
         Пошта або телефон
-        <input name="contact" required className="field" />
+        <input name="contact" required maxLength={200} className="field" />
       </label>
       <label className={styles.label}>
         Тема
@@ -42,10 +30,13 @@ export default function ContactForm({ email }) {
       </label>
       <label className={styles.label}>
         Ваша історія чи пропозиція
-        <textarea name="message" required className="field" />
+        <textarea name="message" required maxLength={5000} className="field" />
       </label>
-      <button type="submit" className={`btn btn--teal ${styles.submit}`}>Надіслати</button>
-      {done && <p className={styles.thanks} role="status">Дякуємо! Ми отримаємо ваш лист і відповімо.</p>}
+      <button type="submit" className={`btn btn--teal ${styles.submit}`} disabled={sending}>
+        {sending ? 'Надсилаємо…' : 'Надіслати'}
+      </button>
+      {status === 'done' && <p className={styles.thanks} role="status">Дякуємо! Лист надіслано, ми відповімо.</p>}
+      {status === 'error' && <p className={styles.error} role="alert">{error}</p>}
     </form>
   );
 }

@@ -18,7 +18,6 @@ const openSight = (name) => `/pamyatky/?vidkryty=${encodeURIComponent(name)}`;
 export default function HomePage() {
   return (
     <>
-      {/* Перший екран */}
       <section className={styles.hero}>
         <div className={`container split ${styles.heroInner}`}>
           <div className={styles.heroText}>
@@ -59,7 +58,6 @@ export default function HomePage() {
         <Wave height={120} />
       </section>
 
-      {/* Найкраще з краю */}
       <section className="section section--white reveal" style={{ paddingTop: 24, paddingBottom: 80 }}>
         <div className="container stack">
           <div className={styles.headRow}>
@@ -102,7 +100,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Про край коротко */}
       <section className="section section--white reveal" style={{ paddingTop: 0 }}>
         <div className={`container split ${styles.about}`}>
           <div className={styles.aboutImg}>
@@ -122,7 +119,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Дністровський каньйон */}
       <section className={styles.band}>
         <img src="/img/canyon-sunset.jpg" alt="" className={styles.bandImg} />
         <div className={styles.bandShade} />
@@ -145,7 +141,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Маршрути */}
       <section className="section section--sand reveal">
         <div className="container stack">
           <div className={styles.headCol}>
@@ -170,7 +165,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Форма */}
       <section className="section section--white reveal">
         <div className={`container ${styles.formWrap}`}>
           <h2 className={styles.formTitle}>Знаєте гарне місце чи стару історію?</h2>

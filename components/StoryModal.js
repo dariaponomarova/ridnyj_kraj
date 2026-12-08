@@ -3,26 +3,27 @@
 import { useEffect, useRef } from 'react';
 import { CloseIcon } from './Icons';
 
-// Спливне вікно з повною розповіддю про пам'ятку чи традицію.
-// Закривається кнопкою, кліком по затемненню або клавішею Esc.
 export default function StoryModal({ item, onClose }) {
-  const closeRef = useRef(null);
+  const closeBtn = useRef(null);
 
   useEffect(() => {
-    if (!item) return undefined;
-    const previous = document.activeElement;
-    closeRef.current?.focus();
+    if (!item) return;
+
+    const lastFocused = document.activeElement;
+    closeBtn.current.focus();
     document.body.classList.add('no-scroll');
 
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
+    function onKeyDown(e) {
+      if (e.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKeyDown);
       document.body.classList.remove('no-scroll');
-      previous?.focus?.();
+      lastFocused?.focus();
     };
-  }, [item, onClose]);
+  }, [item]);
 
   if (!item) return null;
 
@@ -36,18 +37,18 @@ export default function StoryModal({ item, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal__img">
-          <img src={item.img} alt={item.n} />
+          <img src={item.img} alt={item.name} />
         </div>
 
         <div className="modal__body">
           <div className="modal__meta">
-            <span className="tag">{item.t}</span>
-            {item.m && <span className="modal__place">{item.m}</span>}
+            <span className="tag">{item.type}</span>
+            {item.place && <span className="modal__place">{item.place}</span>}
           </div>
-          <h2 id="story-title" className="modal__title">{item.n}</h2>
+          <h2 id="story-title" className="modal__title">{item.name}</h2>
 
-          {item.p.map((text, i) => (
-            <p key={i} className="modal__p">{text}</p>
+          {item.text.map((p, i) => (
+            <p key={i} className="modal__p">{p}</p>
           ))}
 
           {item.heroes && (
@@ -59,12 +60,12 @@ export default function StoryModal({ item, onClose }) {
           {item.quote && (
             <blockquote className="quote">
               {item.quote}
-              <cite>— {item.qby}</cite>
+              <cite>— {item.quoteBy}</cite>
             </blockquote>
           )}
         </div>
 
-        <button ref={closeRef} type="button" className="modal__close" aria-label="Закрити" onClick={onClose}>
+        <button ref={closeBtn} type="button" className="modal__close" aria-label="Закрити" onClick={onClose}>
           <CloseIcon color="#1C2626" />
         </button>
       </div>

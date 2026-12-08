@@ -1,5 +1,4 @@
-// Хвиляста межа між першим екраном і білим розділом.
-export default function Wave({ color = '#FFFFFF', height }) {
+export default function Wave({ height }) {
   return (
     <svg
       className="wave"
@@ -8,7 +7,7 @@ export default function Wave({ color = '#FFFFFF', height }) {
       aria-hidden="true"
       style={height ? { height } : undefined}
     >
-      <path d="M0 50 C240 0 480 90 720 50 S1200 10 1440 40 V90 H0Z" fill={color} />
+      <path d="M0 50 C240 0 480 90 720 50 S1200 10 1440 40 V90 H0Z" fill="#FFFFFF" />
     </svg>
   );
 }

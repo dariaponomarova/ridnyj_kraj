@@ -23,6 +23,7 @@
 .label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; }
 .submit { min-height: 52px; }
 .thanks { font-size: 15px; font-weight: 600; color: var(--teal); }
+.error { font-size: 15px; font-weight: 600; color: #B3412A; }
 
 .farewell { position: relative; height: 420px; overflow: hidden; }
 .farewell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }

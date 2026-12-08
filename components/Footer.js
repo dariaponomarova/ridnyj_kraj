@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import LogoMark from './Logo';
-import SubscribeForm from './SubscribeForm';
 import { placeLink, site } from '@/data/site';
 
 export default function Footer() {
@@ -11,9 +10,8 @@ export default function Footer() {
           <div className="footer__about">
             <div className="footer__brand"><LogoMark size={44} />Рідний край</div>
             <p className="footer__text">
-              Сайт-візитка про Грубну, Дністровський район і дорогу до Чернівців. Підпишіться, щоб першими дізнаватися про нові маршрути.
+              Сайт-візитка про Грубну, Дністровський район і дорогу до Чернівців. Тут зібрані пам'ятки, традиції, люди й маршрути нашого краю.
             </p>
-            <SubscribeForm />
           </div>
 
           <div className="footer__col">
@@ -35,13 +33,13 @@ export default function Footer() {
 
           <div className="footer__col footer__col--wide">
             <div className="footer__title">Зв&apos;язок</div>
-            <span>{site.email}</span>
-            <span>{site.phone}</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.phoneLink}>{site.phone}</a>
             <Link href="/kontakty/" className="footer__accent">Надіслати історію</Link>
           </div>
         </div>
 
-        <div className="footer__copy">© 2026 Рідний край. Фото Дністра: {site.photoAuthor}</div>
+        <div className="footer__copy">© 2026 Рідний край.</div>
       </div>
     </footer>
   );
